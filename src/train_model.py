@@ -47,4 +47,9 @@ def train_models(df):
     ada_model.fit(x_train, y_train)
     models['AdaBoost'] = ada_model
 
+    # Support Vector Machine
+    svm_model = SVC()
+    svm_model.fit(x_train, y_train)
+    models['SVM'] = svm_model
+
     return models, x_train, y_train, x_validation, y_validation, x_test, y_test

@@ -34,8 +34,11 @@ def main():
     results = evaluate_models(models, x_validation, y_validation)
 
     # Evaluate the best model on the test set
-    best_model = models['Gradient Boosting'] 
-    evaluate_final_model(best_model, x_test, y_test, 'Gradient Boosting')
+    best_model_name = max(results, key=lambda name: results[name]['accuracy'])
+    best_model = models[best_model_name]
+    evaluate_final_model(best_model, x_test, y_test, best_model_name)
+
+    # Evaluate the tuned SVM model on the test set
     evaluate_final_model(svm_winner, x_test, y_test, 'SVM (Tuned)')
 
 if __name__ == "__main__":
